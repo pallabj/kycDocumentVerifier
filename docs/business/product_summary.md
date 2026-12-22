@@ -28,6 +28,12 @@ A human-in-the-loop KYC review assistant that turns synthetic identity documents
 
 Show how an AI-assisted workflow could help KYC teams review cases more consistently, focus attention on uncertain or higher-risk cases, and reconstruct how each decision was reached. The POC will measure its behavior on defined synthetic scenarios; business benefits remain hypotheses until compared with a real baseline.
 
+### Human review: research finding and POC focus
+
+KYC providers already use human-review queues and case tools for uncertain checks, possible sanctions matches, and other escalations. The POC is not proposing human approval as a new capability. It will test whether a compact review screen can make the work easier by bringing the document, extracted fields, flag reasons, rule results, and decision history together.
+
+**Reviewer flow:** inspect evidence → see why the case was flagged → approve, reject, request information, or escalate with a reason → leave a traceable event. We will compare time to disposition and evidence/audit completeness on the same synthetic cases; no efficiency gain is claimed before measurement.
+
 ### What this POC is—and is not
 
 It is a workflow demonstration using synthetic data and a sample list. It does not prove document authenticity, confirm a person’s identity, provide complete or current sanctions screening, or make production onboarding decisions. A “no match” means only that the sample-list check found no candidate under the demonstrated rules.
