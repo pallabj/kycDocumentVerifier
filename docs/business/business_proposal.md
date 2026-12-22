@@ -11,8 +11,8 @@
 | Industry | Banking and financial services; applicable patterns also extend to fintech, payments, lending, marketplaces, and virtual asset service providers |
 | Engineering category | AI, workflow automation, document processing, compliance technology |
 | Business problem category | Customer onboarding, identity-document review, sanctions screening, operational risk, auditability |
-| Target audience | KYC operations, AML/compliance, fraud operations, product, and engineering teams evaluating an assisted-review workflow |
-| Target geography / local market | To be selected with the sponsor. Use synthetic data and a clearly labelled sample sanctions dataset in the POC; do not imply jurisdictional coverage. |
+| Target audience | Customer organizations: fintechs, banks, payment service providers, lenders, neobanks, digital financial services, virtual asset service providers, and marketplaces. Users: KYC operations, AML/compliance, fraud operations, product, engineering, and audit teams. |
+| Target geography / local market | India, United States, and United Kingdom as limited test markets. Use synthetic data and a clearly labelled sample sanctions dataset; this selection does not imply full country or regulatory coverage. |
 | POC owner / technical reviewer | Owner: Pallab Jyoti Singha; technical reviewer: To be assigned |
 | Start / submission date | Start: 22 December 2026; submission: To be assigned |
 | Effort budget | 60 engineering hours, per the supplied POC template |
@@ -66,11 +66,13 @@ These opportunities follow from the scope of public product descriptions and gui
 
 ### 2.4 Target customers and users
 
-**Primary organizational audience for this POC:** teams evaluating or designing digital customer-onboarding operations that need an auditable handoff from document extraction and list screening to a human decision. Likely early adopters include:
+**Target customer groups for this POC:** teams in the following organization types that evaluate or design digital customer-onboarding operations and need an auditable handoff from document extraction and list screening to a human decision. The POC demonstrates a shared workflow and is not customized to the policies of any one segment:
 
 - Fintechs, neobanks, payment providers, lenders, and digital financial services with remote onboarding and a meaningful manual-review queue.
 - Banks and regulated financial institutions exploring workflow automation around existing IDV/AML vendors, subject to internal security, procurement, and model-risk review.
+- Payment service providers, payment processors, and merchant-acquiring businesses onboarding individuals, merchants, or business representatives.
 - Virtual asset service providers and marketplaces that must assess identity and financial-crime risk, subject to the rules of their operating jurisdictions.
+- Consumer and business lenders that collect identity and, where relevant to the credit product, income or employment evidence.
 - Compliance technology teams and system integrators prototyping case orchestration, reviewer experience, or evidence/audit workflows.
 
 **Operational users:** KYC analysts, sanctions/AML investigators, onboarding operations leads, compliance policy owners, quality assurance reviewers, and auditors. **Technical stakeholders:** product managers, security/privacy teams, data/ML engineers, enterprise architects, and vendor/integration owners.
@@ -107,8 +109,51 @@ Potential reduction in cost, onboarding friction, fraud, or compliance exposure 
 - The POC tests document-field extraction, basic consistency/format checks, sample sanctions candidate matching, escalation rules, human approval, and event logging.
 - The POC does not prove document authenticity, identity ownership, liveness, government-record corroboration, global sanctions coverage, ongoing monitoring, or regulatory compliance.
 - A “no candidate found” result means only that no candidate was found in the named sample fixture under the stated matching configuration.
-- Target geography, document types, intended customer segment, and current-state baseline remain sponsor decisions; these are required before a production-oriented design or regulatory mapping.
+- India, the United States, and the United Kingdom are selected as limited POC test markets, not as a claim of comprehensive country coverage. The document catalog below is proposed for representative synthetic scenarios. Customer-specific policies, wider document variants, and the current-state baseline remain to be confirmed before production-oriented design or regulatory mapping.
 - All performance and business impact values are to be measured during implementation. No actual results exist at proposal stage.
+
+### 2.8 Proposed synthetic document set
+
+The POC will cover three document purposes in each selected market: **identity**, **address**, and **income/employment**. These are representative examples for workflow testing, not a universal list of required or accepted documents. Institutions choose evidence according to product, customer risk, policy, and applicable jurisdiction. In particular, ordinary KYC does not universally require proof of income; it is included here to demonstrate extraction and cross-document consistency for use cases such as lending or enhanced onboarding.
+
+| Market | Purpose | Candidate synthetic document types | Example fields to extract / compare |
+|---|---|---|---|
+| India | Identity | Passport; Election Commission voter identity card (EPIC) | Name, date of birth, document number, issue/expiry where present, address where present |
+| India | Address | Utility bill; bank statement | Customer/account holder name, service or mailing address, issuer, statement/bill date, account reference (masked) |
+| India | Income / employment | Salary slip; Form 16 (salary TDS certificate) | Employee name/ID, employer, pay period, gross/net pay, annual salary and tax fields, financial/tax year |
+| United States | Identity | U.S. passport; state-issued driver’s license (one illustrative state layout only) | Name, date of birth, document number, state/issuer, expiry, address if present |
+| United States | Address | Utility bill; bank statement | Account holder, residential/mailing address, issuer, statement date, masked account reference |
+| United States | Income / employment | Pay stub; Form W-2 (Wage and Tax Statement) | Employee and employer names, pay period or tax year, wages, withholding, year-to-date amounts |
+| United Kingdom | Identity | UK passport; UK photocard driving licence | Name, date of birth, document number, issuing authority, expiry, address if present |
+| United Kingdom | Address | Council Tax bill; bank/building society statement (utility bill as an alternate test case) | Name, address, issuing authority/provider, billing or statement date, masked account reference |
+| United Kingdom | Income / employment | Payslip; P60 for employed income; SA302 tax calculation plus tax-year overview for self-employed income | Name, employer where applicable, pay/tax year, gross pay, tax/NI fields, self-assessment income/tax totals |
+
+**Evidence basis and limits:** RBI’s current KYC direction defines Officially Valid Documents (OVDs), and separately describes limited-purpose address evidence; it does not make every document in the table universally interchangeable. The [RBI KYC Master Direction](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11261) and [June 2025 KYC FAQ](https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/KYC09062025.pdf) are the India references. In the US, FinCEN’s bank Customer Identification Program is risk-based and provides for documentary and non-documentary methods; it does not create a single universal document checklist for all customer onboarding. See the [FFIEC CIP manual](https://bsaaml.ffiec.gov/manual/AssessingComplianceWithBSARegulatoryRequirements/01) and CFPB’s [mortgage application document examples](https://www.consumerfinance.gov/owning-a-home/prepare/create-a-loan-application-packet/). For the UK examples, GOV.UK publishes an [identity evidence checklist](https://www.gov.uk/government/publications/proof-of-identity-checklist/proof-of-identity-checklist), and HMRC explains [P60](https://www.gov.uk/paye-forms-p45-p60-p11d//p60) and [SA302](https://www.gov.uk/sa302-tax-calculation) income evidence. The accepted evidence still depends on the institution and use case.
+
+**Recommended implementation subset for the 60-hour POC:** one synthetic example for each of the three purposes in each market (nine base documents), with controlled variants for poor image quality, missing/expired fields, name/address mismatch, and inconsistent income values. Use simplified, clearly watermarked synthetic layouts rather than reproducing usable government documents. The broader list above is the scenario catalog; the POC should not claim to support all issuers, states, document versions, languages, or layouts. A complete document-type extraction inventory is a future expansion.
+
+Candidate core set: India passport + utility bill + salary slip; US passport + bank statement + pay stub; UK passport + council tax bill + payslip. If time permits, add annual-income layouts (India Form 16, US W-2, and UK P60) and one UK self-employment case (SA302 plus tax-year overview). Do not treat extracted values as externally verified.
+
+### 2.9 Country × customer-group coverage matrix
+
+The document set is designed to exercise the same **natural-person review workflow** for every listed customer group. It cannot cover every document, institution policy, applicant circumstance, or jurisdictional rule. “Covered” below means that a synthetic scenario is in the proposed POC test set; it does not mean the POC can legally or operationally onboard that real-world segment.
+
+| Country | Banks / fintechs / neobanks / digital finance / VASPs | Payment providers / processors | Consumer lenders | Marketplaces | Business / merchant customers | Compliance technology / system integrators |
+|---|---|---|---|---|---|---|
+| India | **Covered (individual applicant):** passport + address evidence + salary slip; test sample sanctions match and human review | **Covered (individual user/representative only):** same natural-person pack | **Covered (individual borrower):** identity + address + salary slip; Form 16 as an extended income scenario | **Covered (individual seller/user only):** same natural-person pack | **Out of scope (KYB):** no incorporation, registration, ownership, or business-address pack | **Covered as evaluator:** can inspect the same case and audit workflow; not an applicant-document category |
+| United States | **Covered (individual applicant):** passport + address evidence + pay stub; test sample sanctions match and human review | **Covered (individual user/representative only):** same natural-person pack | **Covered (individual borrower):** identity + address + pay stub; W-2 as an extended income scenario | **Covered (individual seller/user only):** same natural-person pack | **Out of scope (KYB):** no formation, EIN, beneficial ownership, or business-address pack; driver’s-license layout is only one illustrative state | **Covered as evaluator:** can inspect the same case and audit workflow; not an applicant-document category |
+| United Kingdom | **Covered (individual applicant):** passport + council tax/address evidence + payslip; test sample sanctions match and human review | **Covered (individual user/representative only):** same natural-person pack | **Covered (individual borrower):** identity + address + payslip; P60 and one SA302/tax-year-overview case as extended income scenarios | **Covered (individual seller/user only):** same natural-person pack | **Out of scope (KYB):** no Companies House, incorporation, ownership, or business-address pack | **Covered as evaluator:** can inspect the same case and audit workflow; not an applicant-document category |
+
+**Coverage rules and exclusions**
+
+- **Identity and address:** the base workflow tests one representative synthetic layout per country and purpose. Variants exercise unreadable/low-confidence fields, expired or missing values, and name/address mismatches. They do not represent all issuers, document generations, language/script combinations, residency types, or acceptable evidence routes.
+- **Income:** included when the use case calls for affordability or source-of-income evidence; it is not assumed to be a universal KYC requirement. Salaried and self-employed income documents have different structures. The proposed core set tests one salaried example per country; annual tax forms and a UK self-employment example are extensions.
+- **Business onboarding (KYB):** out of scope for this document set. Business customers may require legal-entity existence, registration, ownership/control, beneficial-owner identity, and business-address evidence. Individual documents for a merchant representative or beneficial owner do not verify the business itself.
+- **Payments and marketplaces:** the matrix covers individual customers, users, sellers, or authorized representatives only. Merchant/entity onboarding, source-of-funds evidence, transaction monitoring, and business ownership checks are not covered.
+- **Sanctions:** sample-list screening is a separate workflow check over synthetic identities and a sample list; it is not country-complete screening and does not establish clearance.
+- **Safe synthetic artifacts:** use clearly watermarked, fictional, non-functional layouts. Do not reproduce production-ready government credentials or use real personal data.
+
+Therefore, we can deliberately include **all listed organization groups as workflow audiences** and test representative individual-document scenarios across all three selected countries, while explicitly marking KYB and the long tail of document/regulatory variation as out of scope. Any claim of “each and every case” would require defined jurisdiction-by-jurisdiction policy, document-version inventories, authoritative verification integrations, and a much larger validated corpus than a 60-hour POC permits.
 
 ## Sources
 
@@ -120,3 +165,7 @@ Potential reduction in cost, onboarding friction, fraud, or compliance exposure 
 6. Veriff, [Identity verification product overview](https://www.veriff.com/product/identity-verification).
 7. Trulioo, [Document verification](https://www.trulioo.com/products/document-verification).
 8. Persona, [Individual verification and case review](https://help.withpersona.com/articles/2zTxJpHEHx8vc0WSf9H5DA/).
+9. Reserve Bank of India, [Master Direction – Know Your Customer (KYC) Direction](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11261) and [KYC FAQs (June 2025)](https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/KYC09062025.pdf).
+10. FFIEC, [Customer Identification Program manual](https://bsaaml.ffiec.gov/manual/AssessingComplianceWithBSARegulatoryRequirements/01); CFPB, [Create a loan application packet](https://www.consumerfinance.gov/owning-a-home/prepare/create-a-loan-application-packet/).
+11. GOV.UK, [Proof of identity checklist](https://www.gov.uk/government/publications/proof-of-identity-checklist/proof-of-identity-checklist), [P60](https://www.gov.uk/paye-forms-p45-p60-p11d//p60), and [SA302 tax calculation](https://www.gov.uk/sa302-tax-calculation).
+12. Income Tax Department of India, [Forms applicable to salaried individuals](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1?mobile-app=1).

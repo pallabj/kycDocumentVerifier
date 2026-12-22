@@ -5,6 +5,12 @@
 **Owner:** Pallab Jyoti Singha  
 **Start date:** 22 December 2026
 
+**Test markets:** India, United States, and United Kingdom (limited synthetic-data scenarios; not comprehensive country coverage)
+
+**Document purposes:** Identity, address, and income/employment, using a small set of synthetic examples per market.
+
+**Target organizations:** Fintechs, banks, payment providers, lenders, neobanks, digital financial services, virtual asset service providers, marketplaces, and compliance technology teams.
+
 ### The idea
 
 A human-in-the-loop KYC review assistant that turns synthetic identity documents into an explainable review case. It helps reviewers find relevant information and potential risks while keeping the final decision with an authorized person.
