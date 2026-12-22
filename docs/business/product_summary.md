@@ -1,0 +1,38 @@
+# KYC Document Verification AI Agent
+
+## POC Product Summary
+
+**Owner:** Pallab Jyoti Singha  
+**Start date:** 22 December 2026
+
+### The idea
+
+A human-in-the-loop KYC review assistant that turns synthetic identity documents into an explainable review case. It helps reviewers find relevant information and potential risks while keeping the final decision with an authorized person.
+
+### What the POC will demonstrate
+
+1. **Extract** key identity fields from synthetic documents and show confidence and source evidence.
+2. **Check** basic field formats and consistency, highlighting missing or uncertain information.
+3. **Screen** extracted names against a clearly labelled sample sanctions list and show possible matches with the reasons they were flagged.
+4. **Escalate** cases using transparent rules, such as low-confidence extraction, conflicting fields, or a possible list match.
+5. **Require human review** for escalated cases, with approve, reject, or request-more-information actions and a recorded rationale.
+6. **Keep an audit trail** of processing steps, rule outcomes, and reviewer decisions.
+
+### Intended value
+
+Show how an AI-assisted workflow could help KYC teams review cases more consistently, focus attention on uncertain or higher-risk cases, and reconstruct how each decision was reached. The POC will measure its behavior on defined synthetic scenarios; business benefits remain hypotheses until compared with a real baseline.
+
+### What this POC is—and is not
+
+It is a workflow demonstration using synthetic data and a sample list. It does not prove document authenticity, confirm a person’s identity, provide complete or current sanctions screening, or make production onboarding decisions. A “no match” means only that the sample-list check found no candidate under the demonstrated rules.
+
+### Success looks like
+
+- Synthetic cases can move through extraction, checks, sample screening, escalation, and review.
+- Ambiguous or flagged cases are routed to a human rather than silently auto-approved.
+- Reviewers can see the evidence and reasons behind flags and record their disposition.
+- The audit trail captures the important system and human actions for each case.
+
+### One-line pitch
+
+**An AI-assisted KYC review workflow that extracts, checks, and flags synthetic identity cases, while keeping consequential decisions explainable and human-approved.**
