@@ -3,7 +3,10 @@
 ## POC Product Summary
 
 **Owner:** Pallab Jyoti Singha  
-**Start date:** 22 December 2026
+**Start date:** 22 December 2026  
+**Submission date:** 8 January 2027  
+**Complexity:** High  
+**Repository:** [github.com/pallabj/kycDocumentVerifier](https://github.com/pallabj/kycDocumentVerifier)
 
 **Test markets:** India, United States, and United Kingdom (limited synthetic-data scenarios; not comprehensive country coverage)
 
@@ -26,7 +29,7 @@ A human-in-the-loop KYC review assistant that turns synthetic identity documents
 
 ### Intended value
 
-Show how an AI-assisted workflow could help KYC teams review cases more consistently, focus attention on uncertain or higher-risk cases, and reconstruct how each decision was reached. The POC will measure its behavior on defined synthetic scenarios; business benefits remain hypotheses until compared with a real baseline.
+Show how an AI-assisted workflow could help KYC teams review cases more consistently, focus attention on uncertain or higher-risk cases, and reconstruct how each decision was reached. The business baseline is **to be measured during the POC** by comparing manual and assisted review on the same synthetic cases; benefits remain hypotheses until measured.
 
 ### Human review: research finding and POC focus
 

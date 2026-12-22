@@ -13,11 +13,11 @@
 | Business problem category | Customer onboarding, identity-document review, sanctions screening, operational risk, auditability |
 | Target audience | Customer organizations: fintechs, banks, payment service providers, lenders, neobanks, digital financial services, virtual asset service providers, and marketplaces. Users: KYC operations, AML/compliance, fraud operations, product, engineering, and audit teams. |
 | Target geography / local market | India, United States, and United Kingdom as limited test markets. Use synthetic data and a clearly labelled sample sanctions dataset; this selection does not imply full country or regulatory coverage. |
-| POC owner / technical reviewer | Owner: Pallab Jyoti Singha; technical reviewer: To be assigned |
-| Start / submission date | Start: 22 December 2026; submission: To be assigned |
+| POC owner / technical reviewer | Owner: Pallab Jyoti Singha; technical reviewer: N/A for now (to be added after technical work is complete) |
+| Start / submission date | Start: 22 December 2026; submission: 8 January 2027 |
 | Effort budget | 60 engineering hours, per the supplied POC template |
-| Complexity | Medium (provisional): workflow and controls are bounded, while document variation, matching quality, and evidence handling require careful evaluation |
-| Repository / deployment URL | To be assigned after implementation |
+| Complexity | High |
+| Repository / deployment URL | Repository: [github.com/pallabj/kycDocumentVerifier](https://github.com/pallabj/kycDocumentVerifier); deployment: To be assigned if applicable |
 
 ## 2. Business problem and opportunity
 
@@ -80,6 +80,8 @@ These opportunities follow from the scope of public product descriptions and gui
 The POC is not aimed at consumers as a standalone identity service, nor at replacing a regulated institution’s policy owner or compliance function. A later production business case would need a named customer segment, jurisdiction, volumes, document mix, current vendor stack, current manual-review baseline, and measurable cost/quality targets.
 
 ### 2.5 Business impact hypothesis
+
+**Business baseline:** To be measured during the POC. Use the same fixed synthetic cases to compare a manual-review flow with the assisted case view; report the measurement method and sample size. This establishes a reproducible POC baseline, not a live-customer operational baseline.
 
 | Potential benefit | POC measure (to be established) | Guardrail |
 |---|---|---|
