@@ -8,24 +8,24 @@
 **Complexity:** High  
 **Repository:** [github.com/pallabj/kycDocumentVerifier](https://github.com/pallabj/kycDocumentVerifier)
 
-**Test markets:** India, United States, and United Kingdom (limited synthetic-data scenarios; not comprehensive country coverage)
+**Test market:** India only for this POC. Other countries may be considered later if time permits.
 
-**Document purposes:** Identity, address, and income/employment, using a small set of synthetic examples per market.
+**Document purposes:** Indian identity, address, and income/employment, using a small set of synthetic examples.
 
 **Target organizations:** Fintechs, banks, payment providers, lenders, neobanks, digital financial services, virtual asset service providers, marketplaces, and compliance technology teams.
 
 ### The idea
 
-A human-in-the-loop KYC review assistant that turns synthetic identity documents into an explainable review case. It helps reviewers find relevant information and potential risks while keeping the final decision with an authorized person.
+A human-in-the-loop KYC review assistant that turns synthetic Indian identity documents into an explainable review case. It compares extracted fields with seeded mock identity records and sample sanctions data, then helps reviewers inspect exceptions while keeping the final decision with an authorized person.
 
 ### What the POC will demonstrate
 
-1. **Extract** key identity fields from synthetic documents and show confidence and source evidence.
-2. **Check** basic field formats and consistency, highlighting missing or uncertain information.
+1. **Extract** key fields from synthetic Indian documents and show confidence and source evidence.
+2. **Check** field formats and consistency, then compare selected attributes against a seeded mock identity-record database.
 3. **Screen** extracted names against a clearly labelled sample sanctions list and show possible matches with the reasons they were flagged.
-4. **Escalate** cases using transparent rules, such as low-confidence extraction, conflicting fields, or a possible list match.
-5. **Require human review** for escalated cases, with approve, reject, or request-more-information actions and a recorded rationale.
-6. **Keep an audit trail** of processing steps, rule outcomes, and reviewer decisions.
+4. **Escalate** auto-verification exceptions using transparent rules, such as low-confidence extraction, missing or mismatched mock records, or a possible sanctions-list match.
+5. **Require human review** with approve, reject, request-more-information, or escalate actions and a recorded rationale.
+6. **Keep an audit trail** of processing steps, rule outcomes, evidence references, and reviewer decisions.
 
 ### Intended value
 
@@ -39,7 +39,7 @@ KYC providers already use human-review queues and case tools for uncertain check
 
 ### What this POC is—and is not
 
-It is a workflow demonstration using synthetic data and a sample list. It does not prove document authenticity, confirm a person’s identity, provide complete or current sanctions screening, or make production onboarding decisions. A “no match” means only that the sample-list check found no candidate under the demonstrated rules.
+It is a workflow demonstration using synthetic data, a mock identity-record database, and a sample sanctions list. It does not connect to government records, prove document authenticity, confirm a person’s identity, provide complete or current sanctions screening, or make production onboarding decisions. A “record match” only means the seeded mock data agreed under the demonstrated rules; a “no sanctions match” only describes the sample-list check.
 
 ### Success looks like
 
